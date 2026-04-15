@@ -1,0 +1,75 @@
+Z,Symbol,Element Name,Category,Brief Description,Key Properties
+3,Li,Lithium,Alkali Metal,Lightest metal; crucial for rechargeable batteries.,Density: 0.53 g/cm³; MP: 180.5°C; Highly reactive with water; soft.
+11,Na,Sodium,Alkali Metal,Essential for biological functions; found in table salt.,Density: 0.97 g/cm³; MP: 97.8°C; Cuts easily with a knife; violently reactive with water.
+19,K,Potassium,Alkali Metal,Vital for plant growth and human nerve function.,Density: 0.86 g/cm³; MP: 63.5°C; Oxidizes rapidly in air; highly reactive.
+37,Rb,Rubidium,Alkali Metal,Used in atomic clocks and special glass.,Density: 1.53 g/cm³; MP: 39.3°C; Ignites spontaneously in air.
+55,Cs,Cesium,Alkali Metal,Used in the world's most accurate atomic clocks.,Density: 1.93 g/cm³; MP: 28.5°C; Liquid in a warm room; extremely reactive.
+87,Fr,Francium,Alkali Metal,Extremely rare and highly radioactive.,MP: ~27°C (estimated); Highly radioactive; half-life of 22 minutes.
+4,Be,Beryllium,Alkaline Earth,Used in aerospace components and X-ray windows.,Density: 1.85 g/cm³; MP: 1287°C; High stiffness; toxic dust; non-magnetic.
+12,Mg,Magnesium,Alkaline Earth,Used in lightweight alloys and fireworks.,Density: 1.74 g/cm³; MP: 650°C; Burns with brilliant white UV light.
+20,Ca,Calcium,Alkaline Earth,Essential for bones; used in cement and metallurgy.,Density: 1.55 g/cm³; MP: 842°C; Relatively soft; reacts with water to form hydrogen.
+38,Sr,Strontium,Alkaline Earth,Used to produce brilliant red colors in flares/fireworks.,Density: 2.64 g/cm³; MP: 777°C; Reacts vigorously with water.
+56,Ba,Barium,Alkaline Earth,Used in drilling fluids and X-ray imaging.,Density: 3.51 g/cm³; MP: 727°C; Highly reactive with air/water; toxic compounds.
+88,Ra,Radium,Alkaline Earth,Historically used in luminous paints (now discontinued).,Density: 5.5 g/cm³; MP: 700°C; Highly radioactive; luminescent.
+21,Sc,Scandium,Transition,Used in high-performance aluminum aerospace alloys.,Density: 2.98 g/cm³; MP: 1541°C; Lightweight; tarnishes in air.
+22,Ti,Titanium,Transition,"Used in implants, aircraft, and sporting goods.",Density: 4.50 g/cm³; MP: 1668°C; Highest strength-to-weight ratio; highly corrosion-resistant.
+23,V,Vanadium,Transition,Used primarily to strengthen steel alloys.,"Density: 6.00 g/cm³; MP: 1910°C; Hard, silvery-grey; ductile."
+24,Cr,Chromium,Transition,Used in stainless steel and chrome plating.,Density: 7.19 g/cm³; MP: 1907°C; Exceptionally hard; lustrous; prevents rust.
+25,Mn,Manganese,Transition,Essential for steel production and aluminum alloys.,Density: 7.21 g/cm³; MP: 1246°C; Hard and very brittle; oxidizes easily.
+26,Fe,Iron,Transition,Primary ingredient in steel; essential for blood.,Density: 7.87 g/cm³; MP: 1538°C; Ferromagnetic; readily rusts (oxidizes).
+27,Co,Cobalt,Transition,"Used in superalloys, batteries, and blue pigments.",Density: 8.90 g/cm³; MP: 1495°C; Ferromagnetic; hard and lustrous.
+28,Ni,Nickel,Transition,"Used in stainless steel, coins, and batteries.",Density: 8.90 g/cm³; MP: 1455°C; Ferromagnetic; highly corrosion-resistant.
+29,Cu,Copper,Transition,"Used in wiring, plumbing, and bronze/brass alloys.",Density: 8.96 g/cm³; MP: 1085°C; Excellent electrical/thermal conductor; malleable.
+30,Zn,Zinc,Transition,Primarily used to galvanize steel from rusting.,Density: 7.14 g/cm³; MP: 419.5°C; Diamagnetic; forms a protective oxide layer.
+39,Y,Yttrium,Transition,"Used in LEDs, phosphors, and superconductors.",Density: 4.47 g/cm³; MP: 1522°C; Silvery-metallic; relatively stable in air.
+40,Zr,Zirconium,Transition,Used in nuclear reactor cladding and chemical piping.,Density: 6.52 g/cm³; MP: 1855°C; Highly resistant to corrosion by acids/alkalis.
+41,Nb,Niobium,Transition,Used in high-strength steels and superconducting magnets.,Density: 8.57 g/cm³; MP: 2477°C; Ductile; oxidizes to feature vivid anodized colors.
+42,Mo,Molybdenum,Transition,Used in steel alloys and high-temperature engine parts.,Density: 10.28 g/cm³; MP: 2623°C; 6th highest melting point of any element.
+43,Tc,Technetium,Transition,Used widely in medical imaging.,Density: 11.5 g/cm³; MP: 2157°C; Entirely radioactive; synthetic origin naturally.
+44,Ru,Ruthenium,Transition,Used in wear-resistant electrical contacts.,"Density: 12.45 g/cm³; MP: 2334°C; Hard, brittle; does not tarnish at room temp."
+45,Rh,Rhodium,Transition,Primarily used in automotive catalytic converters.,Density: 12.41 g/cm³; MP: 1964°C; Highly reflective; extremely corrosion-resistant.
+46,Pd,Palladium,Transition,Used in catalytic converters and jewelry.,Density: 12.02 g/cm³; MP: 1555°C; Can absorb up to 900 times its volume in hydrogen.
+47,Ag,Silver,Transition,"Used in electronics, jewelry, and mirrors.",Density: 10.49 g/cm³; MP: 961.8°C; Highest electrical/thermal conductivity of any metal.
+48,Cd,Cadmium,Transition,Toxic metal formerly used in batteries and pigments.,"Density: 8.65 g/cm³; MP: 321°C; Soft, malleable; highly toxic."
+72,Hf,Hafnium,Transition,Used in control rods for nuclear reactors.,Density: 13.31 g/cm³; MP: 2233°C; Excellent at absorbing thermal neutrons.
+73,Ta,Tantalum,Transition,Crucial for producing electronic capacitors.,Density: 16.69 g/cm³; MP: 3017°C; Highly corrosion-resistant; dark blue-grey.
+74,W,Tungsten,Transition,Used in lightbulb filaments and cutting tools.,Density: 19.25 g/cm³; MP: 3422°C; Highest melting point of all metals; extremely hard.
+75,Re,Rhenium,Transition,Used in jet engine superalloys.,Density: 21.02 g/cm³; MP: 3186°C; 3rd highest melting point; one of the rarest elements.
+76,Os,Osmium,Transition,Used in fountain pen nibs and electrical contacts.,Density: 22.59 g/cm³; MP: 3033°C; Densest naturally occurring element; hard/brittle.
+77,Ir,Iridium,Transition,Used in spark plugs and crucibles.,Density: 22.56 g/cm³; MP: 2446°C; Most corrosion-resistant metal known.
+78,Pt,Platinum,Transition,"Used in jewelry, catalytic converters, and lab equipment.",Density: 21.45 g/cm³; MP: 1768°C; Highly unreactive; dense; malleable.
+79,Au,Gold,Transition,"Globally valued for currency, jewelry, and electronics.",Density: 19.30 g/cm³; MP: 1064°C; Most malleable/ductile metal; highly unreactive.
+80,Hg,Mercury,Transition,Historically used in thermometers; highly toxic.,Density: 13.53 g/cm³; MP: -38.8°C; The only metal liquid at room temperature.
+104-112,Rf-Cn,Rutherfordium to Copernicium,Transactinides Transition,"Synthetic, highly radioactive (Rutherfordium to Copernicium).",Highly unstable; exist only for fractions of a second; properties mostly predicted.
+13,Al,Aluminum,Post-Transition,Used in everything from cans to aircraft.,Density: 2.70 g/cm³; MP: 660.3°C; Lightweight; non-magnetic; forms protective oxide.
+31,Ga,Gallium,Post-Transition,Used in semiconductors and LEDs.,Density: 5.91 g/cm³; MP: 29.8°C; Melts in the hand; expands upon freezing.
+49,In,Indium,Post-Transition,Used to create touchscreens and LCDs.,"Density: 7.31 g/cm³; MP: 156.6°C; Very soft; emits a ""cry"" (crackling sound) when bent."
+50,Sn,Tin,Post-Transition,Used to coat other metals (prevent corrosion) and solder.,Density: 7.27 g/cm³; MP: 231.9°C; Malleable; resists oxygen/water corrosion.
+81,Tl,Thallium,Post-Transition,Historically used in rat poisons and insecticides.,Density: 11.85 g/cm³; MP: 304°C; Highly toxic; soft enough to cut with a knife.
+82,Pb,Lead,Post-Transition,Used in car batteries and radiation shielding.,"Density: 11.34 g/cm³; MP: 327.5°C; Dense, very soft; toxic heavy metal."
+83,Bi,Bismuth,Post-Transition,Used in stomach remedies as a lead substitute.,Density: 9.78 g/cm³; MP: 271.5°C; Diamagnetic; expands upon freezing; low toxicity.
+84,Po,Polonium,Post-Transition,Historically used in space probes and anti-static brushes.,Density: 9.20 g/cm³; MP: 254°C; Highly radioactive; alpha-emitter; highly toxic.
+114-116,"Fl, Mc, Lv","Flerovium, Moscovium, and Livermorium",Superheavies Post-Transition,-,Synthetic; extremely heavy; rapidly decay; properties are theoretical.
+57,La,Lanthanum,Lanthanide,Used in hybrid car batteries and camera lenses.,Density: 6.16 g/cm³; MP: 920°C; Soft enough to cut with a knife; oxidizes rapidly.
+58,Ce,Cerium,Lanthanide,Used in catalytic converters and lighter flints.,Density: 6.77 g/cm³; MP: 795°C; Most abundant rare-earth metal; ignites when scratched.
+59,Pr,Praseodymium,Lanthanide,Used in aircraft engine alloys and specialized yellow glass.,Density: 6.77 g/cm³; MP: 931°C; Paramagnetic; forms a green oxide coating.
+60,Nd,Neodymium,Lanthanide,Crucial for the strongest known permanent magnets.,Density: 7.01 g/cm³; MP: 1024°C; Highly magnetic when alloyed; tarnishes in air.
+61,Pm,Promethium,Lanthanide,Used in luminous paint and nuclear micro-batteries.,Density: 7.26 g/cm³; MP: 1042°C; Entirely radioactive; emits beta radiation.
+62,Sm,Samarium,Lanthanide,Used in high-temperature permanent magnets.,Density: 7.52 g/cm³; MP: 1072°C; Relatively stable in air; ignites at 150°C.
+63,Eu,Europium,Lanthanide,Used to create red/blue phosphors in screens and LEDs.,Density: 5.26 g/cm³; MP: 822°C; Most reactive lanthanide; soft as lead.
+64,Gd,Gadolinium,Lanthanide,Used in MRI contrast agents and neutron radiography.,Density: 7.90 g/cm³; MP: 1313°C; Ferromagnetic below 20°C; absorbs neutrons heavily.
+65,Tb,Terbium,Lanthanide,Used in solid-state devices and green phosphors.,Density: 8.23 g/cm³; MP: 1356°C; Soft and ductile; bright silvery-white.
+66,Dy,Dysprosium,Lanthanide,Used in data storage and rare-earth magnets.,Density: 8.54 g/cm³; MP: 1407°C; Highly susceptible to magnetization.
+67,Ho,Holmium,Lanthanide,Used in medical lasers.,Density: 8.80 g/cm³; MP: 1470°C; Has the highest magnetic strength of any element.
+68,Er,Erbium,Lanthanide,Used in fiber-optic communications and cosmetic lasers.,Density: 9.07 g/cm³; MP: 1529°C; Pink-tinted compounds; relatively stable in air.
+69,Tm,Thulium,Lanthanide,Used in portable X-ray devices.,Density: 9.32 g/cm³; MP: 1545°C; Least abundant natural lanthanide; bright silvery luster.
+70,Yb,Ytterbium,Lanthanide,Used in stress gauges and atomic clocks.,Density: 6.90 g/cm³; MP: 824°C; Reacts slowly with water; soft.
+71,Lu,Lutetium,Lanthanide,Used in PET scan detectors.,Density: 9.84 g/cm³; MP: 1652°C; Hardest and densest of the lanthanides.
+89,Ac,Actinium,Actinide,Used in targeted radiation therapy.,Density: 10.0 g/cm³; MP: 1050°C; Highly radioactive; glows pale blue in the dark.
+90,Th,Thorium,Actinide,Investigated as an alternative nuclear reactor fuel.,Density: 11.7 g/cm³; MP: 1750°C; Radioactive but highly abundant; slowly tarnishes.
+91,Pa,Protactinium,Actinide,Rare; currently has no practical applications outside research.,Density: 15.37 g/cm³; MP: 1568°C; Highly radioactive; toxic.
+92,U,Uranium,Actinide,Primary fuel for nuclear power plants.,Density: 19.1 g/cm³; MP: 1132°C; Radioactive; very dense; pyrophoric when finely divided.
+93,Np,Neptunium,Actinide,Synthetic byproduct; used in specialized research.,Density: 20.45 g/cm³; MP: 639°C; Radioactive; silvery metal that tarnishes to an oxide.
+94,Pu,Plutonium,Actinide,Used as fuel for space probes (RTGs) and nuclear weapons.,Density: 19.82 g/cm³; MP: 640°C; Highly radioactive; warm to the touch due to decay.
+95,Am,Americium,Actinide,Widely used in household smoke detectors.,Density: 13.67 g/cm³; MP: 1176°C; Synthetic; radioactive alpha-emitter.
+96-103,Cm-Lr,Curium through Lawrencium,Actinide,Curium through Lawrencium; mostly used for scientific research.,Synthetic; highly radioactive; rapidly decay; intensely luminescent in some states.

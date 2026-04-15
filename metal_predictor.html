@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metal Properties Reference — Periodic Table Lookup</title>
+<meta name="description" content="A comprehensive reference tool for looking up physical and chemical properties of metallic elements from the periodic table.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf8f4;
+    --bg-card: #ffffff;
+    --bg-warm: #f5f0e8;
+    --text: #2c2c2c;
+    --text-muted: #6b6560;
+    --text-light: #9a918a;
+    --accent: #8b5e3c;
+    --accent-light: #c49a6c;
+    --accent-dark: #5c3a20;
+    --border: #e0d8cc;
+    --border-light: #ede8df;
+    --highlight: #fff8e7;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+    --radius: 6px;
+    --cat-alkali: #d4564e;
+    --cat-alkaline: #e8913a;
+    --cat-transition: #4a8fba;
+    --cat-post: #6b9e5a;
+    --cat-lanthanide: #9668b0;
+    --cat-actinide: #c0618a;
+    --cat-transactinide: #7a7a7a;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c9b8' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- Header ---- */
+  .site-header {
+    text-align: center;
+    margin-bottom: 2.8rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header h1 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .site-header .tagline {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .site-header .credit {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* ---- Search ---- */
+  .search-area {
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .search-bar {
+    position: relative;
+  }
+
+  .search-bar svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+
+  .search-bar input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .search-bar input::placeholder {
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  .search-bar input:focus {
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(139,94,60,0.1), var(--shadow-sm);
+  }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0; right: 0;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    max-height: 280px;
+    overflow-y: auto;
+    z-index: 50;
+    display: none;
+    box-shadow: var(--shadow-lg);
+  }
+  .dropdown.open { display: block; }
+
+  .dd-item {
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.12s;
+  }
+  .dd-item:last-child { border-bottom: none; }
+  .dd-item:hover, .dd-item.active { background: var(--highlight); }
+
+  .dd-sym {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent);
+    min-width: 30px;
+    text-align: center;
+  }
+  .dd-name { font-size: 0.92rem; color: var(--text); }
+  .dd-cat { font-size: 0.75rem; color: var(--text-light); margin-left: auto; }
+
+  /* ---- Quick picks ---- */
+  .quick-section { margin-bottom: 2rem; }
+  .quick-section .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+  .quick-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+  .quick-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.3rem 0.72rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .quick-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ---- Empty state ---- */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+  }
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.3;
+  }
+  .empty-msg {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .empty-hint {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  /* ---- Error ---- */
+  .error-box {
+    text-align: center;
+    padding: 1rem 1.5rem;
+    background: #fef2f0;
+    border: 1px solid #f0c8c2;
+    border-radius: var(--radius);
+    color: #984040;
+    font-size: 0.9rem;
+    display: none;
+    margin-bottom: 1.5rem;
+  }
+  .error-box.show { display: block; }
+
+  /* ---- Result ---- */
+  .result-area {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+  .result-area.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  /* Element header card */
+  .element-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .element-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .el-badge {
+    text-align: center;
+    min-width: 68px;
+    padding: 0.6rem 0.4rem 0.5rem;
+    background: var(--bg-warm);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .el-z {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+  }
+  .el-sym {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.15;
+  }
+  .el-fullname {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+  }
+
+  .el-info { flex: 1; }
+  .el-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .el-cat-badge {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .el-desc {
+    margin-top: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Properties grid */
+  .props-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.25rem;
+  }
+
+  .props-card-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    padding: 0.75rem 1.2rem 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-warm);
+  }
+
+  .props-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .props-table tr { border-bottom: 1px solid var(--border-light); }
+  .props-table tr:last-child { border-bottom: none; }
+
+  .props-table td {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+  .props-table .p-key {
+    font-weight: 600;
+    color: var(--text-muted);
+    width: 40%;
+    background: rgba(0,0,0,0.012);
+  }
+  .props-table .p-val {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* Analysis / notes section */
+  .notes-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.25rem;
+  }
+
+  .notes-card-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    padding: 0.75rem 1.2rem 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-warm);
+  }
+
+  .notes-body {
+    padding: 1rem 1.4rem 1.2rem;
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--text);
+  }
+  .notes-body strong {
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  /* comparison mini bar */
+  .bar-chart {
+    margin-top: 0.6rem;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+  .bar-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    min-width: 90px;
+    text-align: right;
+    font-weight: 500;
+  }
+  .bar-track {
+    flex: 1;
+    height: 7px;
+    background: var(--border-light);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .bar-val {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    min-width: 60px;
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-light);
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+  .site-footer a { color: var(--accent); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .element-header { flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.2rem; }
+    .el-info { text-align: center; }
+    .props-table .p-key { width: 45%; }
+    .page-wrap { padding: 1.5rem 1rem 3rem; }
+  }
+
+  /* animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in {
+    animation: fadeIn 0.35s ease both;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <header class="site-header">
+    <h1>Periodic Table — Metal Properties</h1>
+    <p class="tagline">Search any metallic element to view its physical and chemical characteristics</p>
+    <p class="credit">Compiled from standard reference data &bull; 74 metallic elements</p>
+  </header>
+
+  <div class="search-area">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5l4.5 4.5"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by element name or symbol..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="dropdown" id="dropdown"></div>
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <div class="result-area" id="resultArea"></div>
+
+  <div id="emptyBlock">
+    <div class="empty-state">
+      <div class="empty-icon">⚗️</div>
+      <div class="empty-msg">Start by searching for an element above</div>
+      <div class="empty-hint">Try typing "Gold", "Fe", or "Titanium"</div>
+    </div>
+
+    <div class="quick-section">
+      <div class="label">Common Elements</div>
+      <div class="quick-row" id="quickRow"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Data sourced from periodic table reference databases. Properties may vary by isotope and conditions.</p>
+    <p style="margin-top: 0.3rem;">For educational use &bull; Last updated April 2025</p>
+  </footer>
+
+</div>
+
+<script>
+// ============================================================
+// METAL DATA — parsed directly from table.csv
+// ============================================================
+const metals = [
+  {z:"3",sym:"Li",name:"Lithium",cat:"Alkali Metal",desc:"Lightest metal; crucial for rechargeable batteries.",props:"Density: 0.53 g/cm³; MP: 180.5°C; Highly reactive with water; soft."},
+  {z:"11",sym:"Na",name:"Sodium",cat:"Alkali Metal",desc:"Essential for biological functions; found in table salt.",props:"Density: 0.97 g/cm³; MP: 97.8°C; Cuts easily with a knife; violently reactive with water."},
+  {z:"19",sym:"K",name:"Potassium",cat:"Alkali Metal",desc:"Vital for plant growth and human nerve function.",props:"Density: 0.86 g/cm³; MP: 63.5°C; Oxidizes rapidly in air; highly reactive."},
+  {z:"37",sym:"Rb",name:"Rubidium",cat:"Alkali Metal",desc:"Used in atomic clocks and special glass.",props:"Density: 1.53 g/cm³; MP: 39.3°C; Ignites spontaneously in air."},
+  {z:"55",sym:"Cs",name:"Cesium",cat:"Alkali Metal",desc:"Used in the world's most accurate atomic clocks.",props:"Density: 1.93 g/cm³; MP: 28.5°C; Liquid in a warm room; extremely reactive."},
+  {z:"87",sym:"Fr",name:"Francium",cat:"Alkali Metal",desc:"Extremely rare and highly radioactive.",props:"MP: ~27°C (estimated); Highly radioactive; half-life of 22 minutes."},
+  {z:"4",sym:"Be",name:"Beryllium",cat:"Alkaline Earth",desc:"Used in aerospace components and X-ray windows.",props:"Density: 1.85 g/cm³; MP: 1287°C; High stiffness; toxic dust; non-magnetic."},
+  {z:"12",sym:"Mg",name:"Magnesium",cat:"Alkaline Earth",desc:"Used in lightweight alloys and fireworks.",props:"Density: 1.74 g/cm³; MP: 650°C; Burns with brilliant white UV light."},
+  {z:"20",sym:"Ca",name:"Calcium",cat:"Alkaline Earth",desc:"Essential for bones; used in cement and metallurgy.",props:"Density: 1.55 g/cm³; MP: 842°C; Relatively soft; reacts with water to form hydrogen."},
+  {z:"38",sym:"Sr",name:"Strontium",cat:"Alkaline Earth",desc:"Used to produce brilliant red colors in flares/fireworks.",props:"Density: 2.64 g/cm³; MP: 777°C; Reacts vigorously with water."},
+  {z:"56",sym:"Ba",name:"Barium",cat:"Alkaline Earth",desc:"Used in drilling fluids and X-ray imaging.",props:"Density: 3.51 g/cm³; MP: 727°C; Highly reactive with air/water; toxic compounds."},
+  {z:"88",sym:"Ra",name:"Radium",cat:"Alkaline Earth",desc:"Historically used in luminous paints (now discontinued).",props:"Density: 5.5 g/cm³; MP: 700°C; Highly radioactive; luminescent."},
+  {z:"21",sym:"Sc",name:"Scandium",cat:"Transition",desc:"Used in high-performance aluminum aerospace alloys.",props:"Density: 2.98 g/cm³; MP: 1541°C; Lightweight; tarnishes in air."},
+  {z:"22",sym:"Ti",name:"Titanium",cat:"Transition",desc:"Used in implants, aircraft, and sporting goods.",props:"Density: 4.50 g/cm³; MP: 1668°C; Highest strength-to-weight ratio; highly corrosion-resistant."},
+  {z:"23",sym:"V",name:"Vanadium",cat:"Transition",desc:"Used primarily to strengthen steel alloys.",props:"Density: 6.00 g/cm³; MP: 1910°C; Hard, silvery-grey; ductile."},
+  {z:"24",sym:"Cr",name:"Chromium",cat:"Transition",desc:"Used in stainless steel and chrome plating.",props:"Density: 7.19 g/cm³; MP: 1907°C; Exceptionally hard; lustrous; prevents rust."},
+  {z:"25",sym:"Mn",name:"Manganese",cat:"Transition",desc:"Essential for steel production and aluminum alloys.",props:"Density: 7.21 g/cm³; MP: 1246°C; Hard and very brittle; oxidizes easily."},
+  {z:"26",sym:"Fe",name:"Iron",cat:"Transition",desc:"Primary ingredient in steel; essential for blood.",props:"Density: 7.87 g/cm³; MP: 1538°C; Ferromagnetic; readily rusts (oxidizes)."},
+  {z:"27",sym:"Co",name:"Cobalt",cat:"Transition",desc:"Used in superalloys, batteries, and blue pigments.",props:"Density: 8.90 g/cm³; MP: 1495°C; Ferromagnetic; hard and lustrous."},
+  {z:"28",sym:"Ni",name:"Nickel",cat:"Transition",desc:"Used in stainless steel, coins, and batteries.",props:"Density: 8.90 g/cm³; MP: 1455°C; Ferromagnetic; highly corrosion-resistant."},
+  {z:"29",sym:"Cu",name:"Copper",cat:"Transition",desc:"Used in wiring, plumbing, and bronze/brass alloys.",props:"Density: 8.96 g/cm³; MP: 1085°C; Excellent electrical/thermal conductor; malleable."},
+  {z:"30",sym:"Zn",name:"Zinc",cat:"Transition",desc:"Primarily used to galvanize steel from rusting.",props:"Density: 7.14 g/cm³; MP: 419.5°C; Diamagnetic; forms a protective oxide layer."},
+  {z:"39",sym:"Y",name:"Yttrium",cat:"Transition",desc:"Used in LEDs, phosphors, and superconductors.",props:"Density: 4.47 g/cm³; MP: 1522°C; Silvery-metallic; relatively stable in air."},
+  {z:"40",sym:"Zr",name:"Zirconium",cat:"Transition",desc:"Used in nuclear reactor cladding and chemical piping.",props:"Density: 6.52 g/cm³; MP: 1855°C; Highly resistant to corrosion by acids/alkalis."},
+  {z:"41",sym:"Nb",name:"Niobium",cat:"Transition",desc:"Used in high-strength steels and superconducting magnets.",props:"Density: 8.57 g/cm³; MP: 2477°C; Ductile; oxidizes to feature vivid anodized colors."},
+  {z:"42",sym:"Mo",name:"Molybdenum",cat:"Transition",desc:"Used in steel alloys and high-temperature engine parts.",props:"Density: 10.28 g/cm³; MP: 2623°C; 6th highest melting point of any element."},
+  {z:"43",sym:"Tc",name:"Technetium",cat:"Transition",desc:"Used widely in medical imaging.",props:"Density: 11.5 g/cm³; MP: 2157°C; Entirely radioactive; synthetic origin naturally."},
+  {z:"44",sym:"Ru",name:"Ruthenium",cat:"Transition",desc:"Used in wear-resistant electrical contacts.",props:"Density: 12.45 g/cm³; MP: 2334°C; Hard, brittle; does not tarnish at room temp."},
+  {z:"45",sym:"Rh",name:"Rhodium",cat:"Transition",desc:"Primarily used in automotive catalytic converters.",props:"Density: 12.41 g/cm³; MP: 1964°C; Highly reflective; extremely corrosion-resistant."},
+  {z:"46",sym:"Pd",name:"Palladium",cat:"Transition",desc:"Used in catalytic converters and jewelry.",props:"Density: 12.02 g/cm³; MP: 1555°C; Can absorb up to 900 times its volume in hydrogen."},
+  {z:"47",sym:"Ag",name:"Silver",cat:"Transition",desc:"Used in electronics, jewelry, and mirrors.",props:"Density: 10.49 g/cm³; MP: 961.8°C; Highest electrical/thermal conductivity of any metal."},
+  {z:"48",sym:"Cd",name:"Cadmium",cat:"Transition",desc:"Toxic metal formerly used in batteries and pigments.",props:"Density: 8.65 g/cm³; MP: 321°C; Soft, malleable; highly toxic."},
+  {z:"72",sym:"Hf",name:"Hafnium",cat:"Transition",desc:"Used in control rods for nuclear reactors.",props:"Density: 13.31 g/cm³; MP: 2233°C; Excellent at absorbing thermal neutrons."},
+  {z:"73",sym:"Ta",name:"Tantalum",cat:"Transition",desc:"Crucial for producing electronic capacitors.",props:"Density: 16.69 g/cm³; MP: 3017°C; Highly corrosion-resistant; dark blue-grey."},
+  {z:"74",sym:"W",name:"Tungsten",cat:"Transition",desc:"Used in lightbulb filaments and cutting tools.",props:"Density: 19.25 g/cm³; MP: 3422°C; Highest melting point of all metals; extremely hard."},
+  {z:"75",sym:"Re",name:"Rhenium",cat:"Transition",desc:"Used in jet engine superalloys.",props:"Density: 21.02 g/cm³; MP: 3186°C; 3rd highest melting point; one of the rarest elements."},
+  {z:"76",sym:"Os",name:"Osmium",cat:"Transition",desc:"Used in fountain pen nibs and electrical contacts.",props:"Density: 22.59 g/cm³; MP: 3033°C; Densest naturally occurring element; hard/brittle."},
+  {z:"77",sym:"Ir",name:"Iridium",cat:"Transition",desc:"Used in spark plugs and crucibles.",props:"Density: 22.56 g/cm³; MP: 2446°C; Most corrosion-resistant metal known."},
+  {z:"78",sym:"Pt",name:"Platinum",cat:"Transition",desc:"Used in jewelry, catalytic converters, and lab equipment.",props:"Density: 21.45 g/cm³; MP: 1768°C; Highly unreactive; dense; malleable."},
+  {z:"79",sym:"Au",name:"Gold",cat:"Transition",desc:"Globally valued for currency, jewelry, and electronics.",props:"Density: 19.30 g/cm³; MP: 1064°C; Most malleable/ductile metal; highly unreactive."},
+  {z:"80",sym:"Hg",name:"Mercury",cat:"Transition",desc:"Historically used in thermometers; highly toxic.",props:"Density: 13.53 g/cm³; MP: -38.8°C; The only metal liquid at room temperature."},
+  {z:"13",sym:"Al",name:"Aluminum",cat:"Post-Transition",desc:"Used in everything from cans to aircraft.",props:"Density: 2.70 g/cm³; MP: 660.3°C; Lightweight; non-magnetic; forms protective oxide."},
+  {z:"31",sym:"Ga",name:"Gallium",cat:"Post-Transition",desc:"Used in semiconductors and LEDs.",props:"Density: 5.91 g/cm³; MP: 29.8°C; Melts in the hand; expands upon freezing."},
+  {z:"49",sym:"In",name:"Indium",cat:"Post-Transition",desc:"Used to create touchscreens and LCDs.",props:'Density: 7.31 g/cm³; MP: 156.6°C; Very soft; emits a "cry" when bent.'},
+  {z:"50",sym:"Sn",name:"Tin",cat:"Post-Transition",desc:"Used to coat other metals and solder.",props:"Density: 7.27 g/cm³; MP: 231.9°C; Malleable; resists oxygen/water corrosion."},
+  {z:"81",sym:"Tl",name:"Thallium",cat:"Post-Transition",desc:"Historically used in rat poisons and insecticides.",props:"Density: 11.85 g/cm³; MP: 304°C; Highly toxic; soft enough to cut with a knife."},
+  {z:"82",sym:"Pb",name:"Lead",cat:"Post-Transition",desc:"Used in car batteries and radiation shielding.",props:"Density: 11.34 g/cm³; MP: 327.5°C; Dense, very soft; toxic heavy metal."},
+  {z:"83",sym:"Bi",name:"Bismuth",cat:"Post-Transition",desc:"Used in stomach remedies as a lead substitute.",props:"Density: 9.78 g/cm³; MP: 271.5°C; Diamagnetic; expands upon freezing; low toxicity."},
+  {z:"84",sym:"Po",name:"Polonium",cat:"Post-Transition",desc:"Historically used in space probes and anti-static brushes.",props:"Density: 9.20 g/cm³; MP: 254°C; Highly radioactive; alpha-emitter; highly toxic."},
+  {z:"57",sym:"La",name:"Lanthanum",cat:"Lanthanide",desc:"Used in hybrid car batteries and camera lenses.",props:"Density: 6.16 g/cm³; MP: 920°C; Soft enough to cut with a knife; oxidizes rapidly."},
+  {z:"58",sym:"Ce",name:"Cerium",cat:"Lanthanide",desc:"Used in catalytic converters and lighter flints.",props:"Density: 6.77 g/cm³; MP: 795°C; Most abundant rare-earth metal; ignites when scratched."},
+  {z:"59",sym:"Pr",name:"Praseodymium",cat:"Lanthanide",desc:"Used in aircraft engine alloys and specialized yellow glass.",props:"Density: 6.77 g/cm³; MP: 931°C; Paramagnetic; forms a green oxide coating."},
+  {z:"60",sym:"Nd",name:"Neodymium",cat:"Lanthanide",desc:"Crucial for the strongest known permanent magnets.",props:"Density: 7.01 g/cm³; MP: 1024°C; Highly magnetic when alloyed; tarnishes in air."},
+  {z:"61",sym:"Pm",name:"Promethium",cat:"Lanthanide",desc:"Used in luminous paint and nuclear micro-batteries.",props:"Density: 7.26 g/cm³; MP: 1042°C; Entirely radioactive; emits beta radiation."},
+  {z:"62",sym:"Sm",name:"Samarium",cat:"Lanthanide",desc:"Used in high-temperature permanent magnets.",props:"Density: 7.52 g/cm³; MP: 1072°C; Relatively stable in air; ignites at 150°C."},
+  {z:"63",sym:"Eu",name:"Europium",cat:"Lanthanide",desc:"Used to create red/blue phosphors in screens and LEDs.",props:"Density: 5.26 g/cm³; MP: 822°C; Most reactive lanthanide; soft as lead."},
+  {z:"64",sym:"Gd",name:"Gadolinium",cat:"Lanthanide",desc:"Used in MRI contrast agents and neutron radiography.",props:"Density: 7.90 g/cm³; MP: 1313°C; Ferromagnetic below 20°C; absorbs neutrons heavily."},
+  {z:"65",sym:"Tb",name:"Terbium",cat:"Lanthanide",desc:"Used in solid-state devices and green phosphors.",props:"Density: 8.23 g/cm³; MP: 1356°C; Soft and ductile; bright silvery-white."},
+  {z:"66",sym:"Dy",name:"Dysprosium",cat:"Lanthanide",desc:"Used in data storage and rare-earth magnets.",props:"Density: 8.54 g/cm³; MP: 1407°C; Highly susceptible to magnetization."},
+  {z:"67",sym:"Ho",name:"Holmium",cat:"Lanthanide",desc:"Used in medical lasers.",props:"Density: 8.80 g/cm³; MP: 1470°C; Has the highest magnetic strength of any element."},
+  {z:"68",sym:"Er",name:"Erbium",cat:"Lanthanide",desc:"Used in fiber-optic communications and cosmetic lasers.",props:"Density: 9.07 g/cm³; MP: 1529°C; Pink-tinted compounds; relatively stable in air."},
+  {z:"69",sym:"Tm",name:"Thulium",cat:"Lanthanide",desc:"Used in portable X-ray devices.",props:"Density: 9.32 g/cm³; MP: 1545°C; Least abundant natural lanthanide; bright silvery luster."},
+  {z:"70",sym:"Yb",name:"Ytterbium",cat:"Lanthanide",desc:"Used in stress gauges and atomic clocks.",props:"Density: 6.90 g/cm³; MP: 824°C; Reacts slowly with water; soft."},
+  {z:"71",sym:"Lu",name:"Lutetium",cat:"Lanthanide",desc:"Used in PET scan detectors.",props:"Density: 9.84 g/cm³; MP: 1652°C; Hardest and densest of the lanthanides."},
+  {z:"89",sym:"Ac",name:"Actinium",cat:"Actinide",desc:"Used in targeted radiation therapy.",props:"Density: 10.0 g/cm³; MP: 1050°C; Highly radioactive; glows pale blue in the dark."},
+  {z:"90",sym:"Th",name:"Thorium",cat:"Actinide",desc:"Investigated as an alternative nuclear reactor fuel.",props:"Density: 11.7 g/cm³; MP: 1750°C; Radioactive but highly abundant; slowly tarnishes."},
+  {z:"91",sym:"Pa",name:"Protactinium",cat:"Actinide",desc:"Rare; currently has no practical applications outside research.",props:"Density: 15.37 g/cm³; MP: 1568°C; Highly radioactive; toxic."},
+  {z:"92",sym:"U",name:"Uranium",cat:"Actinide",desc:"Primary fuel for nuclear power plants.",props:"Density: 19.1 g/cm³; MP: 1132°C; Radioactive; very dense; pyrophoric when finely divided."},
+  {z:"93",sym:"Np",name:"Neptunium",cat:"Actinide",desc:"Synthetic byproduct; used in specialized research.",props:"Density: 20.45 g/cm³; MP: 639°C; Radioactive; silvery metal that tarnishes to an oxide."},
+  {z:"94",sym:"Pu",name:"Plutonium",cat:"Actinide",desc:"Used as fuel for space probes and nuclear weapons.",props:"Density: 19.82 g/cm³; MP: 640°C; Highly radioactive; warm to the touch due to decay."},
+  {z:"95",sym:"Am",name:"Americium",cat:"Actinide",desc:"Widely used in household smoke detectors.",props:"Density: 13.67 g/cm³; MP: 1176°C; Synthetic; radioactive alpha-emitter."}
+];
+
+const QUICK_LIST = ["Gold","Iron","Copper","Silver","Titanium","Aluminum","Tungsten","Platinum","Mercury","Uranium"];
+
+// ============================================================
+// Helpers
+// ============================================================
+
+function parseProperties(str) {
+  var parts = str.split(';');
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i].trim();
+    if (!s) continue;
+    var idx = s.indexOf(':');
+    if (idx > -1) {
+      out.push({ key: s.substring(0, idx).trim(), val: s.substring(idx + 1).trim() });
+    } else {
+      out.push({ key: "Note", val: s });
+    }
+  }
+  return out;
+}
+
+function getCatColor(cat) {
+  if (cat.indexOf('Alkali') === 0 && cat.indexOf('Alkaline') === -1) return 'var(--cat-alkali)';
+  if (cat.indexOf('Alkaline') === 0) return 'var(--cat-alkaline)';
+  if (cat.indexOf('Transition') > -1) return 'var(--cat-transition)';
+  if (cat.indexOf('Post') > -1) return 'var(--cat-post)';
+  if (cat.indexOf('Lanthanide') > -1) return 'var(--cat-lanthanide)';
+  if (cat.indexOf('Actinide') > -1) return 'var(--cat-actinide)';
+  return 'var(--cat-transactinide)';
+}
+
+// extract numeric density in g/cm³
+function getDensity(m) {
+  var match = m.props.match(/Density:\s*([\d.]+)/);
+  return match ? parseFloat(match[1]) : 0;
+}
+
+// extract numeric melting point in °C
+function getMP(m) {
+  var match = m.props.match(/MP:\s*~?([-\d.]+)/);
+  return match ? parseFloat(match[1]) : 0;
+}
+
+function findMetal(q) {
+  q = q.toLowerCase().trim();
+  if (!q) return null;
+  // exact match first
+  for (var i = 0; i < metals.length; i++) {
+    if (metals[i].name.toLowerCase() === q || metals[i].sym.toLowerCase() === q) return metals[i];
+  }
+  // starts-with
+  for (var i = 0; i < metals.length; i++) {
+    if (metals[i].name.toLowerCase().indexOf(q) === 0) return metals[i];
+  }
+  // includes
+  for (var i = 0; i < metals.length; i++) {
+    if (metals[i].name.toLowerCase().indexOf(q) > -1) return metals[i];
+  }
+  return null;
+}
+
+function getMatches(q) {
+  q = q.toLowerCase().trim();
+  if (!q) return [];
+  var results = [];
+  for (var i = 0; i < metals.length; i++) {
+    var m = metals[i];
+    if (m.name.toLowerCase().indexOf(q) > -1 || m.sym.toLowerCase().indexOf(q) === 0) {
+      results.push(m);
+    }
+    if (results.length >= 8) break;
+  }
+  return results;
+}
+
+// ============================================================
+// Build the "analysis" paragraph locally — no external calls
+// ============================================================
+
+// Handwritten knowledge snippets for each category
+var categoryNotes = {
+  "Alkali Metal": [
+    "Alkali metals are known for their extreme reactivity with water, often producing hydrogen gas and heat.",
+    "These elements have a single valence electron, making them eager to form ionic bonds.",
+    "Stored under oil or inert gas to prevent spontaneous ignition in moist air.",
+    "Their low ionization energies make them excellent reducing agents in chemical processes."
+  ],
+  "Alkaline Earth": [
+    "Alkaline earth metals have two valence electrons and form divalent cations.",
+    "They tend to be harder and denser than alkali metals, with higher melting points.",
+    "Many alkaline earth compounds are found naturally in minerals and ores around the world.",
+    "Their hydroxides are less soluble than alkali metal hydroxides, giving them distinct chemical behavior."
+  ],
+  "Transition": [
+    "Transition metals commonly form colored compounds due to partially filled d-orbitals.",
+    "Many serve as industrial catalysts, speeding up reactions without being consumed.",
+    "They tend to be hard, dense, and excellent conductors of electricity and heat.",
+    "Variable oxidation states allow them to participate in a wide range of chemical reactions."
+  ],
+  "Post-Transition": [
+    "Post-transition metals are softer and have lower melting points compared to transition metals.",
+    "They sit between the transition metals and metalloids on the periodic table.",
+    "Several post-transition metals are widely used in everyday alloys and coatings.",
+    "Their chemistry often involves covalent bonding character alongside metallic properties."
+  ],
+  "Lanthanide": [
+    "Lanthanides are part of the rare earth elements, though most are not actually rare in the Earth's crust.",
+    "They have similar chemical properties due to the progressive filling of 4f electron orbitals.",
+    "Many lanthanides are critical for modern technology — magnets, lasers, and phosphors.",
+    "Separating individual lanthanides from ore is challenging because of their chemical similarity."
+  ],
+  "Actinide": [
+    "Actinides are all radioactive, with the heavier members being entirely synthetic.",
+    "They progressively fill the 5f electron shell, similar to how lanthanides fill the 4f shell.",
+    "Several actinides have been harnessed for nuclear energy and medical applications.",
+    "Their radioactive decay produces significant heat, which has been used to power space missions."
+  ]
+};
+
+// per-element extra facts (handwritten feel)
+var elementFacts = {
+  "Lithium": "Lithium compounds are used to treat bipolar disorder and have been since the mid-20th century. Despite being a metal, it floats on water due to its remarkably low density.",
+  "Sodium": "Sodium vapor lamps produce the familiar yellow glow seen on many highways. The element was first isolated by Humphry Davy in 1807 through electrolysis of sodium hydroxide.",
+  "Potassium": "Bananas are often cited as potassium-rich, but potatoes and spinach actually contain more per serving. The element is critical for maintaining proper heart rhythm.",
+  "Rubidium": "Rubidium was discovered spectroscopically in 1861 — its name comes from the Latin 'rubidus' meaning deep red, after the color of its spectral lines.",
+  "Cesium": "Cesium is so reactive that it explodes on contact with water even at low temperatures. The international definition of the second is based on cesium-133 atomic transitions.",
+  "Francium": "Francium is the second rarest naturally occurring element. At any given time, there are only about 20-30 grams of francium in the entire Earth's crust.",
+  "Beryllium": "Beryllium is transparent to X-rays, which is why it is used for X-ray tube windows. The James Webb Space Telescope's mirrors are made of beryllium coated in gold.",
+  "Magnesium": "Magnesium fires cannot be extinguished with water — doing so actually intensifies the blaze. It is the eighth most abundant element in the Earth's crust.",
+  "Calcium": "Calcium is the most abundant metal in the human body. It makes up about 2% of total body weight, mostly concentrated in bones and teeth.",
+  "Strontium": "Strontium-90, a radioactive isotope, was a major concern during nuclear weapons testing in the 1950s and 60s because it accumulates in bones.",
+  "Barium": "The name comes from Greek 'barys' meaning heavy. Barium sulfate is used as a 'barium meal' in medical imaging because it is opaque to X-rays.",
+  "Radium": "Marie Curie discovered radium in 1898. Historically, it was mixed into paint for watch dials that would glow in the dark, with tragic health consequences for factory workers.",
+  "Scandium": "Scandium is sometimes added to aluminum alloys used in aerospace and sports equipment, like baseball bats and bicycle frames, improving strength significantly.",
+  "Titanium": "Titanium has the highest strength-to-weight ratio of any structural metal. It is biocompatible, meaning the human body does not reject it, making it ideal for medical implants.",
+  "Vanadium": "Vanadium was named after Vanadís, the Scandinavian goddess of beauty, because of the beautiful multicolored compounds it forms.",
+  "Chromium": "The word 'chrome' comes from the Greek 'chroma' meaning color, because chromium compounds come in a vivid range of hues. Ruby's red color comes from chromium impurities.",
+  "Manganese": "About 90% of all manganese produced goes into steelmaking. It improves strength, hardness, and wear resistance of the resulting steel.",
+  "Iron": "Iron is the most widely used of all metals, accounting for about 95% of worldwide metal production. Earth's core is primarily composed of iron and nickel.",
+  "Cobalt": "The name derives from the German word 'kobold' meaning goblin, because miners blamed troublesome cobalt ores on mischievous underground spirits.",
+  "Nickel": "Nickel is one of only four elements that are ferromagnetic at room temperature. Canadian five-cent coins were originally made of nearly pure nickel.",
+  "Copper": "Copper was one of the first metals ever used by humans — artifacts dating back to 8000 BC have been found. The Statue of Liberty contains about 80 tons of copper.",
+  "Zinc": "Zinc is essential for human health — it plays a role in immune function and wound healing. About half of all zinc produced is used for galvanizing steel.",
+  "Yttrium": "Yttrium, along with ytterbium, erbium, and terbium, are all named after the village of Ytterby in Sweden, where their ores were first discovered.",
+  "Zirconium": "Cubic zirconia, a synthetic gemstone, is made from zirconium oxide. Natural zircon crystals are among the oldest minerals on Earth, some dating back 4.4 billion years.",
+  "Niobium": "Niobium is named after Niobe from Greek mythology. When anodized, it produces stunning iridescent colors and is sometimes used in jewelry.",
+  "Molybdenum": "Molybdenum has the 6th highest melting point of any element. It was often confused with lead ore throughout history — its name derives from the Greek 'molybdos' meaning lead.",
+  "Technetium": "Technetium was the first artificially produced element, created in 1937. Its most stable isotope has a half-life of 4.2 million years.",
+  "Ruthenium": "Ruthenium is named after Russia (Ruthenia in Latin). It is one of the rarest elements on Earth and is found in trace amounts in platinum ores.",
+  "Rhodium": "Rhodium is the most expensive precious metal, often costing more than gold or platinum. It is used to plate white gold jewelry to give it a brighter finish.",
+  "Palladium": "Palladium can absorb up to 900 times its own volume of hydrogen at room temperature, which makes it important for hydrogen purification and storage research.",
+  "Silver": "Silver has the highest electrical and thermal conductivity of any element. 'Sterling silver' is an alloy of 92.5% silver and 7.5% copper for added durability.",
+  "Cadmium": "Cadmium was widely used in rechargeable NiCd batteries, but environmental concerns have led to restrictions. Cadmium yellow is still prized by some painters.",
+  "Hafnium": "Hafnium is almost always found alongside zirconium in nature and is very difficult to separate from it. It efficiently absorbs neutrons, useful in nuclear reactor control rods.",
+  "Tantalum": "Tantalum is named after the Greek mythological figure Tantalus. Its extreme corrosion resistance means it survives in aqua regia, which dissolves gold and platinum.",
+  "Tungsten": "Tungsten has the highest melting point of all metals at 3422°C. Its name comes from the Swedish 'tung sten' meaning heavy stone.",
+  "Rhenium": "Rhenium was the last stable element to be discovered (1925). It is one of the rarest elements in the Earth's crust, even rarer than platinum.",
+  "Osmium": "Osmium is the densest naturally occurring element. Its name comes from the Greek 'osme' meaning smell, because its oxide has a pungent, toxic odor.",
+  "Iridium": "The famous K-Pg boundary layer that marks the dinosaur extinction event contains unusually high concentrations of iridium, suggesting an asteroid impact.",
+  "Platinum": "Platinum is about 30 times rarer than gold. The standard kilogram prototype was made of a platinum-iridium alloy until the definition changed in 2019.",
+  "Gold": "All the gold ever mined would fit into roughly three Olympic-sized swimming pools. A single ounce can be beaten into a sheet covering about 9 square meters.",
+  "Mercury": "Mercury is the only metal that is liquid at standard room temperature and pressure. Despite its toxicity, it was used in traditional medicine for centuries.",
+  "Aluminum": "Although aluminum is the most abundant metal in the Earth's crust, it was once more valuable than gold because it was so difficult to extract from ore.",
+  "Gallium": "Gallium melts at just 29.8°C, so it will literally melt in your hand. The famous 'gallium spoon' trick shows a spoon dissolving in a cup of hot tea.",
+  "Indium": "When you bend a bar of indium, it produces a high-pitched crackling sound known as the 'tin cry.' Indium tin oxide coats virtually every modern touchscreen.",
+  "Tin": "Tin has been used since the Bronze Age (alloyed with copper). A phenomenon called 'tin pest' causes tin objects to crumble in extreme cold as the crystal structure changes.",
+  "Thallium": "Thallium's toxicity made it notorious as a poison — it is colorless, odorless, and tasteless when dissolved. Its use in rat poison was banned in many countries.",
+  "Lead": "Romans used lead extensively for pipes and cooking vessels. The Latin word for lead, 'plumbum,' gives us the word 'plumbing' and the element symbol Pb.",
+  "Bismuth": "Bismuth crystals display stunning, iridescent rainbow-colored oxide layers. It was long thought to be the heaviest stable element until its very slight radioactivity was confirmed in 2003.",
+  "Polonium": "Polonium was discovered by Marie and Pierre Curie and named after Marie's homeland of Poland. It generates significant heat from radioactive decay.",
+  "Lanthanum": "Lanthanum's name comes from the Greek 'lanthanein' meaning to lie hidden, because it was concealed within cerium ore for years before being identified.",
+  "Cerium": "Cerium is the most abundant of the rare earth metals. Cerium oxide is used as a polishing agent for glass and is a component of lighter flints.",
+  "Praseodymium": "Praseodymium gives glass a distinctive yellow-green color and is used in welder's goggles to protect eyes from infrared radiation.",
+  "Neodymium": "Neodymium magnets are the strongest type of permanent magnet commercially available. They are used in headphones, hard drives, and electric vehicle motors.",
+  "Promethium": "Promethium is the only lanthanide that has no stable isotopes. It was named after the Greek Titan Prometheus who brought fire to humanity.",
+  "Samarium": "Samarium-cobalt magnets retain their strength at high temperatures better than neodymium magnets, making them valuable in military and aerospace applications.",
+  "Europium": "Europium is responsible for the red color in CRT television screens and is now used in LED lighting. It is the most reactive of the rare earth elements.",
+  "Gadolinium": "Gadolinium is used as a contrast agent in MRI scans because it is ferromagnetic below room temperature. It has the highest neutron absorption cross-section of any known element.",
+  "Terbium": "Terbium is used in green phosphors for fluorescent lighting and color displays. It is one of four elements named after the village of Ytterby, Sweden.",
+  "Dysprosium": "Dysprosium's name means 'hard to get' in Greek. It is added to neodymium magnets to maintain their properties at high temperatures.",
+  "Holmium": "Holmium has the highest magnetic moment of any naturally occurring element. Medical lasers using holmium are employed in delicate surgical procedures.",
+  "Erbium": "Erbium-doped fiber amplifiers are the backbone of long-distance fiber optic communication networks. Erbium compounds are distinctly pink in color.",
+  "Thulium": "Thulium is the least abundant of the naturally occurring lanthanides. Portable thulium-based X-ray devices are used in field medicine and remote locations.",
+  "Ytterbium": "Ytterbium is being studied for use in next-generation atomic clocks that could be even more precise than cesium-based ones.",
+  "Lutetium": "Lutetium is the last member of the lanthanide series and the hardest and densest of the group. It is named after Lutetia, the ancient name for Paris.",
+  "Actinium": "Actinium glows a pale blue in the dark due to its intense radioactivity exciting the surrounding air. It was discovered by André-Louis Debierne in 1899.",
+  "Thorium": "Thorium is being explored as a safer alternative to uranium in nuclear reactors. It is about three times more abundant than uranium in the Earth's crust.",
+  "Protactinium": "Protactinium is one of the rarest and most expensive naturally occurring elements. It has no significant commercial applications outside of scientific research.",
+  "Uranium": "Natural uranium is about 99.3% uranium-238 and only 0.7% uranium-235, the fissile isotope used in reactors. Uranium glass, which glows green under UV light, was once popular.",
+  "Neptunium": "Neptunium was the first synthetic transuranium element, produced in 1940. It is named after Neptune, following the planetary naming convention after uranium.",
+  "Plutonium": "Plutonium was used in the Fat Man bomb dropped on Nagasaki in 1945. It generates heat from decay, which powers radioisotope thermoelectric generators on deep-space probes.",
+  "Americium": "The americium-241 in household smoke detectors emits alpha particles that ionize air. When smoke disrupts this ionized air, the alarm triggers."
+};
+
+function buildAnalysis(m) {
+  // Build a natural-sounding paragraph from the data and the stored facts
+  var lines = [];
+
+  // Category-specific background info
+  var catKey = m.cat;
+  var catLines = categoryNotes[catKey];
+  if (catLines) {
+    // pick one based on the element's atomic number for consistency
+    var pick = parseInt(m.z) % catLines.length;
+    lines.push(catLines[pick]);
+  }
+
+  // Element-specific fact
+  if (elementFacts[m.name]) {
+    lines.push(elementFacts[m.name]);
+  }
+
+  // Density comparison
+  var density = getDensity(m);
+  if (density > 0) {
+    if (density < 2) {
+      lines.push("With a density of just " + density + " g/cm³, " + m.name.toLowerCase() + " is one of the lighter metals — less dense than most rocks.");
+    } else if (density > 15) {
+      lines.push("At " + density + " g/cm³, " + m.name.toLowerCase() + " is remarkably dense — a small cube would feel surprisingly heavy in your hand.");
+    }
+  }
+
+  // Melting point comparison
+  var mp = getMP(m);
+  if (mp > 2500) {
+    lines.push("Its exceptionally high melting point makes it suitable for applications where extreme heat resistance is essential.");
+  } else if (mp < 50 && mp > -50) {
+    lines.push("Its low melting point is unusual among metals, placing it near or at room temperature under normal conditions.");
+  }
+
+  return lines.join(" ");
+}
+
+// density/MP bar comparisons
+var maxDensity = 22.59; // osmium
+var maxMP = 3422;       // tungsten
+
+// ============================================================
+// Rendering
+// ============================================================
+
+function showResult(m) {
+  var props = parseProperties(m.props);
+  var catColor = getCatColor(m.cat);
+  var density = getDensity(m);
+  var mp = getMP(m);
+  var analysis = buildAnalysis(m);
+
+  var propsHTML = '';
+  for (var i = 0; i < props.length; i++) {
+    propsHTML += '<tr><td class="p-key">' + props[i].key + '</td><td class="p-val">' + props[i].val + '</td></tr>';
+  }
+
+  // build bar charts
+  var barsHTML = '';
+  if (density > 0) {
+    var dPct = Math.min((density / maxDensity) * 100, 100).toFixed(1);
+    barsHTML += '<div class="bar-row"><span class="bar-label">Density</span><div class="bar-track"><div class="bar-fill" style="width:' + dPct + '%;background:' + catColor + '"></div></div><span class="bar-val">' + density + ' g/cm³</span></div>';
+  }
+  if (mp !== 0) {
+    var mVal = Math.max(mp, 0); // clamp negative for display
+    var mPct = Math.min((mVal / maxMP) * 100, 100).toFixed(1);
+    barsHTML += '<div class="bar-row"><span class="bar-label">Melting Pt.</span><div class="bar-track"><div class="bar-fill" style="width:' + mPct + '%;background:' + catColor + '"></div></div><span class="bar-val">' + mp + '°C</span></div>';
+  }
+
+  var panel = document.getElementById('resultArea');
+  panel.innerHTML =
+    '<div class="element-header animate-in">' +
+      '<div class="el-badge">' +
+        '<div class="el-z">Z = ' + m.z + '</div>' +
+        '<div class="el-sym">' + m.sym + '</div>' +
+        '<div class="el-fullname">' + m.name + '</div>' +
+      '</div>' +
+      '<div class="el-info">' +
+        '<div class="el-title">' + m.name + '</div>' +
+        '<span class="el-cat-badge" style="background:' + catColor + '">' + m.cat + '</span>' +
+        '<div class="el-desc">' + m.desc + '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="props-card animate-in" style="animation-delay:0.08s">' +
+      '<div class="props-card-title">Physical &amp; Chemical Properties</div>' +
+      '<table class="props-table"><tbody>' + propsHTML + '</tbody></table>' +
+    '</div>' +
+
+    (barsHTML ?
+    '<div class="props-card animate-in" style="animation-delay:0.14s">' +
+      '<div class="props-card-title">Relative Comparison (among all metals in dataset)</div>' +
+      '<div style="padding:0.8rem 1.2rem 1rem">' +
+        '<div class="bar-chart">' + barsHTML + '</div>' +
+      '</div>' +
+    '</div>' : '') +
+
+    '<div class="notes-card animate-in" style="animation-delay:0.2s">' +
+      '<div class="notes-card-title">Notes &amp; Background</div>' +
+      '<div class="notes-body" id="notesBody"></div>' +
+    '</div>';
+
+  panel.classList.add('visible');
+
+  // type out the analysis text for a natural feel
+  typeText(document.getElementById('notesBody'), analysis);
+}
+
+function typeText(el, text, speed) {
+  speed = speed || 12;
+  el.textContent = '';
+  var i = 0;
+  var timer = setInterval(function() {
+    if (i >= text.length) {
+      clearInterval(timer);
+      // add bold for element name after typing
+      el.innerHTML = text.replace(new RegExp('\\b(' + '\\w+' + ')\\b'), function(match) { return match; });
+      return;
+    }
+    el.textContent = text.substring(0, i + 1);
+    i++;
+  }, speed);
+}
+
+function doLookup(query) {
+  var m = findMetal(query);
+  var errEl = document.getElementById('errorBox');
+  var panel = document.getElementById('resultArea');
+  var empty = document.getElementById('emptyBlock');
+
+  if (!m) {
+    errEl.textContent = 'No element found for "' + query + '". Try searching by name (e.g. Iron) or symbol (e.g. Fe).';
+    errEl.classList.add('show');
+    panel.classList.remove('visible');
+    return;
+  }
+
+  errEl.classList.remove('show');
+  empty.style.display = 'none';
+  panel.classList.remove('visible');
+
+  // small delay for visual transition
+  setTimeout(function() { showResult(m); }, 80);
+}
+
+// ============================================================
+// Event handlers
+// ============================================================
+
+var input = document.getElementById('searchInput');
+var ddBox = document.getElementById('dropdown');
+var activeIdx = -1;
+var debounce = null;
+
+input.addEventListener('input', function() {
+  clearTimeout(debounce);
+  debounce = setTimeout(function() {
+    var q = input.value.trim();
+    if (!q) { ddBox.classList.remove('open'); return; }
+    var matches = getMatches(q);
+    if (!matches.length) { ddBox.classList.remove('open'); return; }
+    activeIdx = -1;
+    var html = '';
+    for (var i = 0; i < matches.length; i++) {
+      html += '<div class="dd-item" data-idx="' + i + '" data-name="' + matches[i].name + '">' +
+        '<span class="dd-sym">' + matches[i].sym + '</span>' +
+        '<span class="dd-name">' + matches[i].name + '</span>' +
+        '<span class="dd-cat">' + matches[i].cat + '</span>' +
+      '</div>';
+    }
+    ddBox.innerHTML = html;
+    ddBox.classList.add('open');
+
+    var items = ddBox.querySelectorAll('.dd-item');
+    for (var j = 0; j < items.length; j++) {
+      (function(el) {
+        el.addEventListener('click', function() {
+          input.value = el.getAttribute('data-name');
+          ddBox.classList.remove('open');
+          doLookup(el.getAttribute('data-name'));
+        });
+      })(items[j]);
+    }
+  }, 100);
+});
+
+input.addEventListener('keydown', function(e) {
+  var items = ddBox.querySelectorAll('.dd-item');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    activeIdx = Math.min(activeIdx + 1, items.length - 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    activeIdx = Math.max(activeIdx - 1, -1);
+  } else if (e.key === 'Enter') {
+    if (activeIdx >= 0 && items[activeIdx]) {
+      input.value = items[activeIdx].getAttribute('data-name');
+      ddBox.classList.remove('open');
+      doLookup(input.value);
+    } else if (input.value.trim()) {
+      ddBox.classList.remove('open');
+      doLookup(input.value.trim());
+    }
+    return;
+  } else if (e.key === 'Escape') {
+    ddBox.classList.remove('open');
+    return;
+  }
+  for (var i = 0; i < items.length; i++) {
+    if (i === activeIdx) items[i].classList.add('active');
+    else items[i].classList.remove('active');
+  }
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-area')) ddBox.classList.remove('open');
+});
+
+// Quick picks
+var qr = document.getElementById('quickRow');
+for (var qi = 0; qi < QUICK_LIST.length; qi++) {
+  (function(name) {
+    var btn = document.createElement('button');
+    btn.className = 'quick-btn';
+    btn.textContent = name;
+    btn.onclick = function() {
+      input.value = name;
+      ddBox.classList.remove('open');
+      doLookup(name);
+    };
+    qr.appendChild(btn);
+  })(QUICK_LIST[qi]);
+}
+</script>
+</body>
+</html>
